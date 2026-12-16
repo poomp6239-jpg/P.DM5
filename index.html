@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&family=Fira+Code&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Kanit', sans-serif; }
+  body { background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%); color: #fff; padding: 16px; min-height: 100vh; }
+  .header { text-align: center; padding: 16px 0 20px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .logo { font-size: 1.7rem; font-weight: 600; background: linear-gradient(90deg, #00f2fe, #4facfe); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .sub { color: #94a3b8; font-size: 0.85rem; margin-top: 4px; }
+  .search-wrap { max-width: 600px; margin: 18px auto; }
+  input { width: 100%; padding: 12px 18px; border-radius: 30px; border: 1px solid rgba(0,242,254,0.4); background: rgba(15,23,42,0.9); color: #fff; outline: none; font-size: 0.95rem; }
+  .tags { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin-top: 10px; }
+  .tag { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1); padding: 4px 12px; border-radius: 16px; font-size: 0.78rem; cursor: pointer; }
+  .tag:hover { background: #00f2fe; color: #000; font-weight: 600; }
+  .count { text-align: center; font-size: 0.8rem; color: #94a3b8; margin: 10px 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; max-width: 900px; margin: 0 auto; }
+  .card { background: rgba(20, 24, 38, 0.85); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; }
+  .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .badge { background: rgba(0,242,254,0.15); color: #00f2fe; padding: 2px 8px; border-radius: 6px; font-size: 0.72rem; font-weight: 600; }
+  .src { font-size: 0.7rem; color: #94a3b8; }
+  .title { font-size: 1rem; font-weight: 600; margin-bottom: 4px; }
+  .desc { font-size: 0.8rem; color: #94a3b8; margin-bottom: 10px; }
+  .code { background: #05070a; padding: 8px; border-radius: 6px; font-family: 'Fira Code', monospace; font-size: 0.7rem; color: #38bdf8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 10px; }
+  .btn { width: 100%; padding: 8px; border: none; border-radius: 8px; background: linear-gradient(90deg, #4facfe, #00f2fe); color: #020617; font-weight: 600; font-size: 0.85rem; cursor: pointer; }
+  .btn.ok { background: #10b981; color: #fff; }
+  .footer { text-align: center; margin-top: 24px; font-size: 0.75rem; color: #64748b; }
+  .secret { color: #00f2fe; cursor: pointer; font-weight: bold; }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo">⚡ P.DM SCRIPT</div>
+    <div class="sub">ตัวอย่างหน้าเว็บจริง — ลองพิมพ์ค้นหาชื่อแมพด้านล่างได้เลย</div>
+  </div>
+
+  <div class="search-wrap">
+    <input type="text" id="q" placeholder="🔍 ค้นหาชื่อแมพ เช่น Blox Fruits, Fisch, Brookhaven...">
+    <div class="tags">
+      <div class="tag" onclick="setQ('')">ทั้งหมด</div>
+      <div class="tag" onclick="setQ('Blox Fruits')">Blox Fruits</div>
+      <div class="tag" onclick="setQ('Fisch')">Fisch</div>
+      <div class="tag" onclick="setQ('Brookhaven')">Brookhaven</div>
+    </div>
+    <div class="count" id="cnt"></div>
+  </div>
+
+  <div class="grid" id="list"></div>
+
+  <div class="footer">
+    © 2026 HUB SCRIPT <span class="secret" title="ปุ่มลับเข้าหลังบ้าน" onclick="alert('กดปุ่มลับนี้จะพาไปหน้า admin.html และถามรหัสผ่าน: 0650193609')">•</span> All Rights Reserved
+  </div>
+
+<script>
+  const data = [
+    { map: "Blox Fruits", title: "Redz Hub V2 (No Key)", src: "ScriptBlox", desc: "ฟาร์มอัตโนมัติ ตีบอส หาผลปีศาจ", code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/realredz/BloxFruits/main/Source.lua"))()' },
+    { map: "Blox Fruits", title: "Hoho Hub V4", src: "RScripts", desc: "ออโต้ฟาร์มครบวงจร ทำเผ่า V4", code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/acsu123/HOHO_H/main/Loading_UI"))()' },
+    { map: "Blox Fruits", title: "Speed Hub X", src: "GitHub", desc: "ไม่ใช้คีย์ ฟาร์มเลเวล ตีเจ้าทะเล", code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/AhmadV99/Speed-Hub-X/main/Speed.lua"))()' },
+    { map: "Fisch", title: "Native Hub Fisch", src: "ScriptBlox", desc: "ตกปลาอัตโนมัติ ขายปลาออโต้", code: 'loadstring(game:HttpGet("https://getnative.cc/script/loader"))()' },
+    { map: "Fisch", title: "CupPink Fisch Mobile", src: "GitHub", desc: "สคริปต์เบาเครื่องสำหรับมือถือ", code: 'loadstring(game:HttpGet("https://you.whimper.xyz/sources/CupPink/fisch.lua"))()' },
+    { map: "Brookhaven", title: "Ice Hub Brookhaven", src: "ScriptBlox", desc: "เสกรถ บิน ทะลุกำแพง ป่วนเซิร์ฟ", code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/IceMael7/NewIceHub/main/Brookhaven"))()' }
+  ];
+
+  function render(k = '') {
+    const box = document.getElementById('list');
+    const clean = k.toLowerCase().trim();
+    const res = data.filter(i => `${i.map} ${i.title} ${i.desc}`.toLowerCase().includes(clean));
+    document.getElementById('cnt').textContent = `พบทั้งหมด ${res.length} สคริปต์`;
+    box.innerHTML = res.map(i => `
+      <div class="card">
+        <div>
+          <div class="top"><span class="badge">🎮 ${i.map}</span><span class="src">${i.src}</span></div>
+          <div class="title">${i.title}</div>
+          <div class="desc">${i.desc}</div>
+          <div class="code">${i.code}</div>
+        </div>
+        <button class="btn" onclick="copyBtn(this, '${i.code.replace(/'/g, "\\'")}')">📋 คัดลอกสคริปต์</button>
+      </div>
+    `).join('');
+  }
+
+  function setQ(v) { document.getElementById('q').value = v; render(v); }
+  function copyBtn(b, c) {
+    navigator.clipboard.writeText(c);
+    b.textContent = '✅ คัดลอกสคริปต์แล้วจ้า!';
+    b.classList.add('ok');
+    setTimeout(() => { b.textContent = '📋 คัดลอกสคริปต์ตรงนี้'; b.classList.remove('ok'); }, 1200);
+  }
+  document.getElementById('q').addEventListener('input', e => render(e.target.value));
+  render();
+</script>
+</body>
+</html>
